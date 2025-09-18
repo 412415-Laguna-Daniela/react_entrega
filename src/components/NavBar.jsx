@@ -1,4 +1,5 @@
 import CartWidget from "./CartWidget";
+import { Link } from "react-router-dom";
 import logo from "../imagenes/logo_pagina_web-removebg-preview.png";
 
 function NavBar() {
@@ -9,10 +10,10 @@ function NavBar() {
 
       {/* Links */}
       <ul style={{display: "flex", listStyle: "none", gap: "1rem"}}>
-        <li><a href="#">Inicio</a></li>
-        <li><a href="#">Ropa</a></li>
-        <li><a href="#">Accesorios</a></li>
-        <li><a href="#">Ofertas</a></li>
+        <li><Link to="/">Inicio</Link></li>
+        <li><Link to="/category/ropa">Ropa</Link></li>
+        <li><Link to="/category/accesorios">Accesorios</Link></li>
+        <li><Link to="/category/calzado">Calzado</Link></li>
       </ul>
 
       {/* Carrito */}
