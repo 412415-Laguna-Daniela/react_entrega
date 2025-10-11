@@ -1,0 +1,5 @@
+# Archivos y carpetas que no se suben a GitHub
+node_modules/
+.env
+.env.local
+dist/
