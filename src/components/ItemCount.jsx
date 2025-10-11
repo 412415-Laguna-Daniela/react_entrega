@@ -1,26 +1,17 @@
-import { useState } from "react";
-
-function ItemCount({ stock, initial }) {
-  const [count, setCount] = useState(initial);
-
-  const increase = () => {
-    if (count < stock) setCount(count + 1);
-  };
-
-  const decrease = () => {
-    if (count > 1) setCount(count - 1);
-  };
-
+// ItemCount.jsx
+import React, { useState } from "react";
+export default function ItemCount({ stock, initial = 1, onAdd }) {
+  const [qty, setQty] = useState(initial);
+  const inc = () => setQty(q => Math.min(q + 1, stock));
+  const dec = () => setQty(q => Math.max(q - 1, 1));
   return (
     <div>
-      <button onClick={decrease}>-</button>
-      <span style={{ margin: "0 1rem" }}>{count}</span>
-      <button onClick={increase}>+</button>
-      <div style={{ marginTop: "1rem" }}>
-        <button>Agregar al carrito</button>
-      </div>
+      <button onClick={dec}>-</button>
+      <span>{qty}</span>
+      <button onClick={inc}>+</button>
+      <button disabled={stock === 0} onClick={() => onAdd(qty)}>
+        Agregar al carrito
+      </button>
     </div>
   );
 }
-
-export default ItemCount;

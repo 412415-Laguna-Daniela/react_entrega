@@ -1,34 +1,29 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import products from "../data/products";
+import { fetchAllProducts, fetchProductsByCategory } from "../services/productsService";
 import ItemList from "./ItemList";
 
-function ItemListContainer({ greeting }) {
-  const [items, setItems] = useState([]);
+export default function ItemListContainer({ greeting }) {
   const { categoryId } = useParams();
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Simulamos una promesa con delay
-    const fetchProducts = new Promise((resolve) => {
-      setTimeout(() => {
-        if (categoryId) {
-          resolve(products.filter((p) => p.category === categoryId));
-        } else {
-          resolve(products);
-        }
-      }, 1000);
+    setLoading(true);
+    const promise = categoryId ? fetchProductsByCategory(categoryId) : fetchAllProducts();
+    promise.then(res => {
+      setItems(res);
+      setLoading(false);
     });
-
-    fetchProducts.then((res) => setItems(res));
   }, [categoryId]);
 
-  
+  if (loading) return <p>Cargando productos...</p>;
+  if (items.length === 0) return <p>No hay productos para mostrar.</p>;
+
   return (
-    <section style={{textAlign: "center", padding: "2rem"}}>
-      <h2 style={{fontSize: "2rem", color: "#987df3ff"}}>{greeting}</h2>
+    <div>
+      <h2>{greeting}</h2>
       <ItemList items={items} />
-    </section>
+    </div>
   );
 }
-
-export default ItemListContainer;

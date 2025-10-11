@@ -1,13 +1,11 @@
 import { Link } from "react-router-dom";
-
-function Item({ item }) {
+export default function Item({ item }) {
   return (
-    <div style={{ border: "1px solid #ccc", borderRadius: "10px", padding: "1rem", width: "200px" }}>
+    <div>
+      <img src={item.image || "/placeholder.png"} alt={item.name} style={{width:200}} />
       <h3>{item.name}</h3>
-      <p>Precio: ${item.price}</p>
+      <p>${item.price}</p>
       <Link to={`/item/${item.id}`}>Ver detalle</Link>
     </div>
   );
 }
-
-export default Item;
